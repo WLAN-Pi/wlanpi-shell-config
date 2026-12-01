@@ -181,7 +181,6 @@ case "$1" in
                 manage_config_file "$user" "$conf_file"
             done
 
-            # --- Static file copies and directory setup (fzf & tmux plugins) ---
             # These are treated as package data, not user configs, so are always updated/installed.
 
             # fzf installation
@@ -189,15 +188,11 @@ case "$1" in
             cp /etc/skel/.bashrc.d/fzf/key-bindings.bash "$home_dir/.bashrc.d/fzf/"
             cp /etc/skel/.bashrc.d/fzf/completion.bash "$home_dir/.bashrc.d/fzf/"
 
-            # Tmux plugins installation and state directory
-            if [ -d "/etc/skel/.tmux" ]; then
-                mkdir -p "$home_dir/.tmux"
-                mkdir -p "$home_dir/.tmux/resurrect" # Pre-create the resurrect save dir
-                cp -a /etc/skel/.tmux/. "$home_dir/.tmux/"
-            fi
+            # Versions up to 1.1.6 created these directories for tmux-resurrect.
+            rmdir "$home_dir/.tmux/plugins/tpm" "$home_dir/.tmux/plugins/tmux-resurrect" \
+                "$home_dir/.tmux/plugins" "$home_dir/.tmux/resurrect" "$home_dir/.tmux" 2>/dev/null || true
 
             chown -R "$user":"$user" "$home_dir/.bashrc.d"
-            [ -d "$home_dir/.tmux" ] && chown -R "$user":"$user" "$home_dir/.tmux"
 
             # --- Legacy setup functions ---
             setup_vim_dirs "$home_dir" "$user"
