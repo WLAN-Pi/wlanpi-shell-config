@@ -19,6 +19,7 @@ This package provides optimized vim, tmux, and bash configurations.
   - Space as leader key
   - Advanced split/buffer/tab management
   - Persistent undo
+  - Yanks reach your local clipboard over SSH (OSC 52)
   - Optimized for network config files
 
 - **Bash changes**
@@ -67,8 +68,15 @@ See `man wlanpi-shell` for additional documentation.
 
 - **Leader key:** Space
 - `Space+w` - Save
-- `Space+v` - Vertical split
+- `Space+q` - Quit
+- `Space+sv` - Split side by side
+- `Space+sh` - Split top and bottom
 - `Space+wh/j/k/l` - Navigate windows
+- `y` - Yank. If your terminal supports OSC 52, the text also reaches the clipboard of the computer you connect from. A yank over 4 MB is not sent. To change the limit, set `g:osc52_max_bytes` in `~/.vimrc.local`.
+
+The mouse is on. The wheel scrolls, and a drag selects text in Visual mode. To select with your terminal instead, hold Shift while you drag. Some terminals use a different key.
+
+To add your own Vim settings, create `~/.vimrc.local`. `~/.vimrc` loads that file last. A package upgrade updates `~/.vimrc` only while your copy has no edits.
 
 ### Tmux
 

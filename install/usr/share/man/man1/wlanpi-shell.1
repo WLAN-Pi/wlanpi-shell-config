@@ -1,4 +1,4 @@
-.TH WLANPI-SHELL 1 "January 2026" "WLAN Pi" "User Commands"
+.TH WLANPI-SHELL 1 "November 2026" "WLAN Pi" "User Commands"
 .SH NAME
 wlanpi-shell \- Opinionated shell configuration for WLAN Pi
 .SH DESCRIPTION
@@ -23,10 +23,10 @@ Space+h    Clear search highlighting
 .PP
 .B Splits
 .RS
-Space+v    Vertical split
+Space+sv   Split side by side
 .RE
 .RS
-Space+s    Horizontal split
+Space+sh   Split top and bottom
 .RE
 .RS
 Space+wh   Move to left window
@@ -60,6 +60,22 @@ Ctrl+h     Previous tab
 .RE
 .RS
 Ctrl+l     Next tab
+.RE
+
+.PP
+.B Clipboard and mouse
+.RS
+If your terminal supports OSC 52, a yank (y) also reaches the clipboard of the computer you connect from.
+A yank over 4 MB is not sent. To change the limit, set g:osc52_max_bytes in ~/.vimrc.local.
+The mouse is on. The wheel scrolls, and a drag selects text in Visual mode.
+To select with your terminal instead, hold Shift while you drag. Some terminals use a different key.
+.RE
+
+.PP
+.B Your own settings
+.RS
+Create ~/.vimrc.local. ~/.vimrc loads that file last.
+A package upgrade updates ~/.vimrc only while your copy has no edits.
 .RE
 
 .SH Tmux keybindings
