@@ -9,6 +9,14 @@
 shopt -s globstar
 
 #-----------------------------------------
+# PATH
+#-----------------------------------------
+# ~/.profile adds ~/.local/bin only if it exists at login; pip and pipx create it later
+if [[ ":$PATH:" != *":$HOME/.local/bin:"* ]]; then
+    PATH="$HOME/.local/bin${PATH:+:$PATH}"
+fi
+
+#-----------------------------------------
 # BASH HISTORY CONFIGURATION
 #-----------------------------------------
 # Increase history size for better recall
