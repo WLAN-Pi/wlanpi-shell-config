@@ -1,11 +1,13 @@
 #!/bin/bash
 # Display Wi-Fi connection info for tmux status bar
 
+PATH=$PATH:/sbin:/usr/sbin
+
 BSSID=
 # The first interface listed can be a monitor interface, which never has a connection
-for IFACE in $(/sbin/iw dev 2>/dev/null | awk '$1 == "Interface" {print $2}'); do
-    LINK=$(/sbin/iw dev "$IFACE" link 2>/dev/null)
-    BSSID=$(echo "$LINK" | grep "Connected to" | awk '{print $3}' | tr -d ':')
+for IFACE in $(iw dev 2>/dev/null | awk '$1 == "Interface" {print $2}'); do
+    LINK=$(iw dev "$IFACE" link 2>/dev/null)
+    BSSID=$(echo "$LINK" | awk '/Connected to/ {print $3}')
     [ -n "$BSSID" ] && break
 done
 
@@ -13,35 +15,35 @@ if [ -z "$BSSID" ]; then
     exit 0
 fi
 
-# Get signal strength
-RSSI=$(echo "$LINK" | grep signal | awk '{print $2}')
+RSSI=$(echo "$LINK" | awk '$1 == "signal:" {print $2; exit}')
 
-# Get channel info
-CHAN_INFO=$(/sbin/iw dev "$IFACE" info 2>/dev/null | grep channel)
-CHANNEL=$(echo "$CHAN_INFO" | awk '{print $2}')
-FREQ=$(echo "$CHAN_INFO" | grep -oP '\(\K[0-9]+(?= MHz\))')
-WIDTH=$(echo "$CHAN_INFO" | grep -oP 'width: \K[0-9]+')
+CHANNELS=$(iw dev "$IFACE" info 2>/dev/null | awk '
+    /link ID/ {id = $4}
+    $1 == "channel" {gsub(/[(,]/, ""); sub(/[^0-9].*/, "", $6); print (id == "" ? "-" : id), $2, $3, $6}')
 
-# Determine band from frequency
-if [ -n "$FREQ" ]; then
-    if [ "$FREQ" -lt 2500 ]; then
-        BAND="2"
-    elif [ "$FREQ" -lt 5950 ]; then
-        BAND="5"
-    else
-        BAND="6"
+read -r LINK_ID _ <<<"$CHANNELS"
+if [ -n "$LINK_ID" ] && [ "$LINK_ID" != "-" ]; then
+    # On an MLO connection, "Connected to" is the AP MLD address, not a BSSID
+    LINK_BSSID=$(echo "$LINK" | awk -v id="$LINK_ID" '$1 == "Link" && $2 == id {print $4}')
+    [ -n "$LINK_BSSID" ] && BSSID=$LINK_BSSID
+    # iw reports 0 dBm for an MLD with several links. The scan results have each link's signal.
+    if [ "$RSSI" = "0" ]; then
+        RSSI=$(iw dev "$IFACE" scan dump 2>/dev/null | awk -v bssid="$BSSID" '
+            /^BSS / {found = index($2, bssid) == 1}
+            found && $1 == "signal:" {printf "%d", $2; exit}')
     fi
 fi
 
-# Build output
-OUTPUT="$BSSID"
+OUTPUT=$(echo "$BSSID" | tr -d ':')
 
 if [ -n "$RSSI" ]; then
     OUTPUT="$OUTPUT $RSSI"
 fi
 
-if [ -n "$BAND" ] && [ -n "$CHANNEL" ] && [ -n "$WIDTH" ]; then
-    OUTPUT="$OUTPUT|${BAND}G:${CHANNEL}@${WIDTH}"
+BANDS=$(echo "$CHANNELS" | awk '$2 != "" && $4 != "" {
+    printf "%s%sG:%s@%s", sep, ($3 < 2500 ? 2 : ($3 < 5950 ? 5 : 6)), $2, $4; sep = ","}')
+if [ -n "$BANDS" ]; then
+    OUTPUT="$OUTPUT|$BANDS"
 fi
 
 echo "$OUTPUT ◎ "

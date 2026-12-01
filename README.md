@@ -90,7 +90,7 @@ To add your own Vim settings, create `~/.vimrc.local`. `~/.vimrc` loads that fil
 - `Prefix+S` - Synchronize panes
 - `Prefix+[` - Enter copy mode (vi keybindings)
 
-**Status bar:** Shows the host name, the session, and the time. A terminal 120 columns or wider also shows the network interface and, when connected, Wi-Fi info. CPU and RAM usage appear while either is at 80% or more.
+**Status bar:** Shows the host name, the session, and the time. A terminal 120 columns or wider also shows the network interface and, when connected, Wi-Fi info: the BSSID, the signal, and the band, channel, and width. For an MLO connection, the BSSID and the signal belong to the first link in use, and the status bar lists the channel of every link in use. CPU and RAM usage appear while either is at 80% or more.
 
 To add your own tmux settings, create `~/.tmux.local.conf`. `~/.tmux.conf` loads that file after its own settings. A package upgrade updates `~/.tmux.conf` only while your copy has no edits. For example, `set-environment -g TMUX_STATUS_LOAD_PCT 50` shows CPU and RAM usage from 50%.
 

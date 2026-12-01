@@ -42,6 +42,9 @@ jobs:
             git ls-files -s | awk '$1 == "100755" {print $4}' | xargs -r grep -l '^#!.*sh'
           } | sort -u | xargs -r shellcheck -S warning
 
+      - name: Test the Wi-Fi status script
+        run: tests/test-tmux-status-wifi.sh
+
   vimrc:
     name: vimrc
     runs-on: 'ubuntu-24.04-arm'
