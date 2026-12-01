@@ -80,8 +80,6 @@ See `man wlanpi-shell` for additional documentation.
 - `Prefix+r` - Enter resize mode
 - `Prefix+S` - Synchronize panes
 - `Prefix+[` - Enter copy mode (vi keybindings)
-- `Prefix+Ctrl+s` - Save session
-- `Prefix+Ctrl+r` - Restore session
 
 **Status bar:** Shows the host name, the session, and the time. A terminal 120 columns or wider also shows the network interface and, when connected, Wi-Fi info. CPU and RAM usage appear while either is at 80% or more.
 
@@ -127,47 +125,6 @@ User configs in `~/` take precedence over `/etc/skel/`. Edit your copies freely.
 - `/usr/lib/wlanpi-shell-config/tmux-status-network` - Network interface status
 - `/usr/lib/wlanpi-shell-config/tmux-status-wifi` - Wi-Fi connection status
 - `/usr/lib/wlanpi-shell-config/tmux-status-system` - CPU and RAM usage
-
-## Tmux plugins
-
-This project vendors the `tmux-resurrect` plugin using Git submodules to provide manual session saving and restoring. This allows users to persist their tmux environment across reboots or disconnects without relying on an internet connection. The workflow is fully manual to be deterministic and minimize SD card wear on SBCs.
-
-The plugins are located in `install/etc/skel/.tmux/plugins/`.
-
-### Updating plugins
-
-To update a plugin to a newer version, you must update its submodule pointer. This ensures the build is reproducible and uses a specific, tested version of the code.
-
-1.  Navigate to the submodule's directory:
-    ```sh
-    cd install/etc/skel/.tmux/plugins/<plugin-name>
-    ```
-    *(Replace `<plugin-name>` with `tpm` or `tmux-resurrect`)*
-
-2.  Fetch the latest changes from the remote repository:
-    ```sh
-    git fetch
-    ```
-
-3.  Check out the desired version (e.g., the `master` branch or a specific tag like `v3.1.0`):
-    ```sh
-    git checkout master # Or git checkout v3.1.0
-    ```
-
-4.  Return to the project's root directory:
-    ```sh
-    cd ../../../../../..
-    ```
-
-5.  Stage the updated submodule in the parent repository. This records the new commit hash.
-    ```sh
-    git add install/etc/skel/.tmux/plugins/<plugin-name>
-    ```
-
-6.  Commit the change to save the updated submodule pointer.
-    ```sh
-    git commit -m "chore(tmux): Update <plugin-name> submodule to new version"
-    ```
 
 ## Building from source
 
