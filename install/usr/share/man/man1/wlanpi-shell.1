@@ -182,6 +182,27 @@ A package upgrade updates ~/.tmux.conf only while your copy has no edits.
 For example, "set-environment -g TMUX_STATUS_LOAD_PCT 50" shows CPU and RAM usage from 50%.
 .RE
 
+.SH Bash
+.B fzf
+.RS
+Ctrl+R           Search the command history
+.RE
+.RS
+Ctrl+T           Insert a file path
+.RE
+.RS
+Alt+C            Change to a directory
+.RE
+.RS
+** then Tab      Complete a path
+.RE
+
+.PP
+.B Prompt
+.RS
+Inside a git repository, the prompt shows the branch.
+.RE
+
 .SH Bash aliases
 .B System monitoring
 .RS
@@ -235,6 +256,12 @@ export EDITOR=nano
 .RS
 export VISUAL=nano
 .RE
+
+.PP
+.B Your own Bash settings
+.PP
+Put them in a new file in ~/.bashrc.d/. ~/.bashrc sources every file in that directory.
+A package upgrade updates ~/.bashrc.d/wlanpi-shell only while your copy has no edits.
 
 .SH FILES
 /etc/skel/.vimrc
