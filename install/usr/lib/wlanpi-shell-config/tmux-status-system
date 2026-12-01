@@ -1,11 +1,26 @@
 #!/bin/bash
-# Display CPU and RAM usage for tmux status bar
+# Display CPU and RAM usage for tmux status bar, only while one of them is at
+# or above TMUX_STATUS_LOAD_PCT percent (default 80)
 
-# Get CPU usage (100 - idle%)
-CPU=$(top -bn2 -d 0.1 | grep "Cpu(s)" | tail -1 | awk '{printf "%.0f", 100-$8}')
+THRESHOLD=${TMUX_STATUS_LOAD_PCT:-80}
 
-# Get RAM usage percentage
-RAM=$(free | awk 'NR==2{printf "%.0f", $3*100/$2}')
+cpu_times() {
+    local user nice system idle iowait irq softirq
+    read -r _ user nice system idle iowait irq softirq _ < /proc/stat
+    echo $((user + nice + system + irq + softirq)) $((user + nice + system + irq + softirq + idle + iowait))
+}
 
-# Output with separator
-echo "C:${CPU}% ◎ R:${RAM}%"
+read -r BUSY1 TOTAL1 < <(cpu_times)
+sleep 1
+read -r BUSY2 TOTAL2 < <(cpu_times)
+CPU=0
+if [ "$TOTAL2" -gt "$TOTAL1" ]; then
+    CPU=$((100 * (BUSY2 - BUSY1) / (TOTAL2 - TOTAL1)))
+fi
+
+# RAM in use: everything the kernel cannot hand to a new program
+RAM=$(awk '/^MemTotal:/ {t = $2} /^MemAvailable:/ {a = $2} END {printf "%.0f", 100 * (t - a) / t}' /proc/meminfo)
+
+if [ "$CPU" -ge "$THRESHOLD" ] || [ "$RAM" -ge "$THRESHOLD" ]; then
+    echo "C:${CPU}% ◎ R:${RAM}% ◎ "
+fi

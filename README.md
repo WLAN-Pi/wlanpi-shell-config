@@ -12,6 +12,8 @@ This package provides optimized vim, tmux, and bash configurations.
   - 25,000 line scrollback buffer
   - Vi copy mode with clipboard integration
   - Vim-style navigation and resize mode
+  - A description for every key in `Prefix+?`
+  - Floating shell, scrollback in Vim, and file browser (tmux 3.8 or later)
 
 - **vim changes**
   - Space as leader key
@@ -71,13 +73,19 @@ See `man wlanpi-shell` for additional documentation.
 ### Tmux
 
 - **Prefix key:** Ctrl+b
+- `Prefix+?` - List every key with its description
+- `` Prefix+` `` - Floating shell: open, focus, or close (tmux 3.8 or later)
+- `Prefix+V` - Scrollback in Vim, read-only (tmux 3.8 or later)
+- `Prefix+F` - Floating file browser (tmux 3.8 or later)
 - `Prefix+r` - Enter resize mode
 - `Prefix+S` - Synchronize panes
 - `Prefix+[` - Enter copy mode (vi keybindings)
 - `Prefix+Ctrl+s` - Save session
 - `Prefix+Ctrl+r` - Restore session
 
-**Status bar:** Shows network interface, Wi-Fi info (when connected), CPU/RAM usage, and time
+**Status bar:** Shows the host name, the session, and the time. A terminal 120 columns or wider also shows the network interface and, when connected, Wi-Fi info. CPU and RAM usage appear while either is at 80% or more.
+
+To add your own tmux settings, create `~/.tmux.local.conf`. `~/.tmux.conf` loads that file after its own settings. A package upgrade updates `~/.tmux.conf` only while your copy has no edits. For example, `set-environment -g TMUX_STATUS_LOAD_PCT 50` shows CPU and RAM usage from 50%.
 
 ### Bash Aliases
 

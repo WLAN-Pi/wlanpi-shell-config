@@ -1,22 +1,19 @@
 #!/bin/bash
 # Display Wi-Fi connection info for tmux status bar
 
-# Find first wireless interface
-IFACE=$(/sbin/iw dev 2>/dev/null | grep Interface | awk '{print $2}' | head -n1)
-
-if [ -z "$IFACE" ]; then
-    exit 0
-fi
-
-# Check if connected
-BSSID=$(/sbin/iw dev "$IFACE" link 2>/dev/null | grep "Connected to" | awk '{print $3}' | tr -d ':')
+# The first interface listed can be a monitor interface, which never has a connection
+for IFACE in $(/sbin/iw dev 2>/dev/null | awk '$1 == "Interface" {print $2}'); do
+    LINK=$(/sbin/iw dev "$IFACE" link 2>/dev/null)
+    BSSID=$(echo "$LINK" | grep "Connected to" | awk '{print $3}' | tr -d ':')
+    [ -n "$BSSID" ] && break
+done
 
 if [ -z "$BSSID" ]; then
     exit 0
 fi
 
 # Get signal strength
-RSSI=$(/sbin/iw dev "$IFACE" link 2>/dev/null | grep signal | awk '{print $2}')
+RSSI=$(echo "$LINK" | grep signal | awk '{print $2}')
 
 # Get channel info
 CHAN_INFO=$(/sbin/iw dev "$IFACE" info 2>/dev/null | grep channel)
