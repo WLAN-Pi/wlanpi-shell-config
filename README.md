@@ -27,7 +27,8 @@ This package provides optimized vim, tmux, and bash configurations.
   - Custom aliases
   - Raspberry Pi specific aliases
   - System monitoring shortcuts
-  - fzf integration bundled
+  - fzf key bindings and completion
+  - Git branch in the prompt
 
 ## Installation
 
@@ -93,6 +94,15 @@ To add your own Vim settings, create `~/.vimrc.local`. `~/.vimrc` loads that fil
 
 To add your own tmux settings, create `~/.tmux.local.conf`. `~/.tmux.conf` loads that file after its own settings. A package upgrade updates `~/.tmux.conf` only while your copy has no edits. For example, `set-environment -g TMUX_STATUS_LOAD_PCT 50` shows CPU and RAM usage from 50%.
 
+### Bash
+
+- `Ctrl+R` - Search the command history with fzf
+- `Ctrl+T` - Insert a file path with fzf
+- `Alt+C` - Change to a directory with fzf
+- `**` then `Tab` - Complete a path with fzf
+
+Inside a git repository, the prompt shows the branch.
+
 ### Bash Aliases
 
 - `journal` - Follow system journal
@@ -113,14 +123,20 @@ export VISUAL=nano
 
 ### Override configurations
 
-User configs in `~/` take precedence over `/etc/skel/`. Edit your copies freely.
+Keep your own settings in files that the package does not manage. A package upgrade then keeps updating the packaged files.
+
+- Vim: `~/.vimrc.local`
+- tmux: `~/.tmux.local.conf`
+- Bash: a new file in `~/.bashrc.d/`. `~/.bashrc` sources every file in that directory.
+
+If you edit a packaged file such as `~/.vimrc`, later upgrades skip your copy. The new version is in `/etc/skel/`.
 
 ## Dependencies
 
 - **Required:** vim, tmux, bash-completion, fzf
-- **Optional:** xclip (clipboard support for tmux/vim)
+- **Optional:** xclip (tmux copies to the X clipboard in a desktop session)
 
-**Note:** fzf shell integration (ctrl-r, ctrl-t, alt-c) is bundled with this package to ensure functionality on systems where documentation files may be stripped to save space.
+**Note:** The fzf key bindings (Ctrl+R, Ctrl+T, Alt+C) and `**` completion come from the installed fzf (`fzf --bash`). They do not depend on fzf's documentation files, which a small image can leave out.
 
 ## Files
 
@@ -128,8 +144,6 @@ User configs in `~/` take precedence over `/etc/skel/`. Edit your copies freely.
 - `/etc/skel/.tmux.conf`
 - `/etc/skel/.bash_aliases`
 - `/etc/skel/.bashrc.d/wlanpi-shell`
-- `/etc/skel/.bashrc.d/fzf/key-bindings.bash`
-- `/etc/skel/.bashrc.d/fzf/completion.bash`
 - `/usr/lib/wlanpi-shell-config/tmux-status-network` - Network interface status
 - `/usr/lib/wlanpi-shell-config/tmux-status-wifi` - Wi-Fi connection status
 - `/usr/lib/wlanpi-shell-config/tmux-status-system` - CPU and RAM usage

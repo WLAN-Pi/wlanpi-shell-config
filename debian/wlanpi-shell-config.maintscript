@@ -1,0 +1,2 @@
+rm_conffile /etc/skel/.bashrc.d/fzf/key-bindings.bash 1.1.6
+rm_conffile /etc/skel/.bashrc.d/fzf/completion.bash 1.1.6

@@ -9,7 +9,6 @@ fi
 # --- NEW CHECKSUM-BASED CONFIG MANAGEMENT ---
 
 # List of user-specific config files to manage relative to home dir.
-# Note: fzf files are treated as part of the package, not user configs.
 CONFIG_FILES=".vimrc .tmux.conf .bash_aliases .inputrc .bashrc.d/wlanpi-shell .bashrc.d/ghostty"
 
 # Safely get a user's home directory.
@@ -181,12 +180,11 @@ case "$1" in
                 manage_config_file "$user" "$conf_file"
             done
 
-            # These are treated as package data, not user configs, so are always updated/installed.
-
-            # fzf installation
-            mkdir -p "$home_dir/.bashrc.d/fzf"
-            cp /etc/skel/.bashrc.d/fzf/key-bindings.bash "$home_dir/.bashrc.d/fzf/"
-            cp /etc/skel/.bashrc.d/fzf/completion.bash "$home_dir/.bashrc.d/fzf/"
+            # An edited wlanpi-shell from 1.1.6 or older still loads these fzf copies, so they stay.
+            if ! grep -q 'bashrc.d/fzf' "$home_dir/.bashrc.d/wlanpi-shell" 2>/dev/null; then
+                rm -f "$home_dir/.bashrc.d/fzf/key-bindings.bash" "$home_dir/.bashrc.d/fzf/completion.bash"
+                rmdir "$home_dir/.bashrc.d/fzf" 2>/dev/null || true
+            fi
 
             # Versions up to 1.1.6 created these directories for tmux-resurrect.
             rmdir "$home_dir/.tmux/plugins/tpm" "$home_dir/.tmux/plugins/tmux-resurrect" \
@@ -209,5 +207,8 @@ case "$1" in
 esac
 
 #DEBHELPER#
+
+# The rm_conffile step above deletes the fzf files and leaves their directory behind.
+rmdir /etc/skel/.bashrc.d/fzf 2>/dev/null || true
 
 exit 0
