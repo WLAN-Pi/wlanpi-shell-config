@@ -29,6 +29,7 @@ This package provides optimized vim, tmux, and bash configurations.
   - System monitoring shortcuts
   - fzf key bindings and completion
   - Git branch in the prompt
+  - `~/.local/bin` on `PATH`
 
 ## Installation
 
@@ -102,6 +103,8 @@ To add your own tmux settings, create `~/.tmux.local.conf`. `~/.tmux.conf` loads
 - `**` then `Tab` - Complete a path with fzf
 
 Inside a git repository, the prompt shows the branch.
+
+`~/.local/bin` is on `PATH`. A command that `pip` or `pipx` installs for your user runs by name, without a new login.
 
 ### Bash Aliases
 
