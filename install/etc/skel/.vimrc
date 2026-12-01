@@ -86,13 +86,23 @@ set undofile                       " Persistent undo
 set undodir=~/.vim/undodir         " Where to save undo histories
 set history=1000                   " Command history
 
+" Sending blocks Vim: about 0.6 s for 4 MB and over 1 s for 8 MB on a CM4.
+function! s:Osc52Yank() abort
+    if v:event.operator !=# 'y'
+        return
+    endif
+    let linewise = v:event.regtype ==# 'V'
+    " join() sizes a large yank several times faster than str2blob() does.
+    if strlen(join(v:event.regcontents, "\n")) + linewise <= get(g:, 'osc52_max_bytes', 4000000)
+        call echoraw("\e]52;c;" .. base64_encode(str2blob(v:event.regcontents + (linewise ? [''] : []))) .. "\x07")
+    endif
+endfunction
+
 " Inside tmux, OSC 52 needs set-clipboard on. As in tmux, only xterm-like terminals get it.
 if &term =~# '^\(xterm\|tmux\)'
     augroup osc52_yank
         autocmd!
-        autocmd TextYankPost * if v:event.operator ==# 'y' |
-            \ call echoraw("\e]52;c;" .. base64_encode(str2blob(v:event.regcontents + (v:event.regtype ==# 'V' ? [''] : []))) .. "\x07") |
-            \ endif
+        autocmd TextYankPost * call s:Osc52Yank()
     augroup END
 endif
 

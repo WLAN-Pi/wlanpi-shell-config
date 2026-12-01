@@ -70,7 +70,7 @@ See `man wlanpi-shell` for additional documentation.
 - `Space+sv` - Split side by side
 - `Space+sh` - Split top and bottom
 - `Space+wh/j/k/l` - Navigate windows
-- `y` - Yank. If your terminal supports OSC 52, the text also reaches the clipboard of the computer you connect from.
+- `y` - Yank. If your terminal supports OSC 52, the text also reaches the clipboard of the computer you connect from. A yank over 4 MB is not sent. To change the limit, set `g:osc52_max_bytes` in `~/.vimrc.local`.
 
 The mouse is on. The wheel scrolls, and a drag selects text in Visual mode. To select with your terminal instead, hold Shift while you drag. Some terminals use a different key.
 
