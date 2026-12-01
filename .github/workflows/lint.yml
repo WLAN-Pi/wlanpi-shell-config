@@ -42,6 +42,19 @@ jobs:
             git ls-files -s | awk '$1 == "100755" {print $4}' | xargs -r grep -l '^#!.*sh'
           } | sort -u | xargs -r shellcheck -S warning
 
+  vimrc:
+    name: vimrc
+    runs-on: 'ubuntu-24.04-arm'
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      # Vim reads a comment after a :map command as part of the mapping.
+      - name: No comment after a mapping
+        run: |
+          ! grep -nE '^[[:space:]]*[a-z]*map[[:space:]].*[[:space:]]"[^"]*$' install/etc/skel/.vimrc
+
   actionlint:
     name: actionlint
     runs-on: 'ubuntu-24.04-arm'
@@ -58,6 +71,7 @@ jobs:
     name: Post Workflow Status to Discord
     needs:
       - shellcheck
+      - vimrc
       - actionlint
     uses: WLAN-Pi/gh-workflows/.github/workflows/discord-workflow-status.yml@main
     permissions:
