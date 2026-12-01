@@ -1,3 +1,37 @@
+wlanpi-shell-config (1.1.7) trixie; urgency=medium
+
+  * vim: fix 28 key mappings that ran their comment text as commands;
+    Space+w also edited the buffer, Ctrl+o moved the cursor, and
+    Space+zz was bound to \zz
+  * vim: Space+sv and Space+sh replace Space+v and Space+s, and Space+q
+    now quits (it closed only the window)
+  * vim: load Vim's defaults: the mouse works, Esc no longer waits up to
+    1 s, and a file reopens at the last position; the status line shows
+    line and column
+  * vim: send yanks to the local clipboard through OSC 52, up to 4 MB
+    (g:osc52_max_bytes), and check spelling in Markdown, text and git
+    commit messages
+  * tmux: remove tmux-resurrect and TPM, which never shipped;
+    Prefix+Ctrl+s and Prefix+Ctrl+r did nothing
+  * tmux: show the Wi-Fi connection in the status bar; the segment read
+    only the first interface, which is the monitor interface on a WLAN Pi
+  * tmux: show CPU and RAM only from 80% (TMUX_STATUS_LOAD_PCT), show
+    the host name, hide the network segments below 120 columns, and drop
+    the [Z] zoom marker (the window flag still shows Z)
+  * tmux: describe the custom keys in Prefix+?
+  * tmux: keep the scroll position after a mouse copy, turn activity
+    messages off, and stop a config reload from duplicating
+    terminal-features
+  * tmux: on tmux 3.8 or later, add a floating shell (Prefix+`),
+    scrollback in Vim (Prefix+V) and a file browser (Prefix+F)
+  * bash: load the fzf key bindings and completion from the installed
+    fzf, and drop the bundled copies
+  * bash: show the git branch in the prompt
+  * vim, tmux: load ~/.vimrc.local and ~/.tmux.local.conf, so that your
+    own settings stay out of the packaged files
+
+ -- Josh Schmelzle <josh@joshschmelzle.com>  Tue, 01 Dec 2026 02:39:44 -0500
+
 wlanpi-shell-config (1.1.6) trixie; urgency=medium
 
   * tmux: turn on extended keys (csi-u) and request them for xterm-
