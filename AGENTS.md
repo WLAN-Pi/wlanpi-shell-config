@@ -4,6 +4,8 @@ wlanpi-shell-config is the Debian package for the WLAN Pi shell setup: the
 vim, tmux and bash files under `install/etc/skel` and the tmux status
 scripts under `install/usr/lib/wlanpi-shell-config`.
 
+Follow the org-wide agent guidance in [WLAN-Pi/developers](https://github.com/WLAN-Pi/developers/blob/main/agents/AGENTS.md).
+
 ## Every change
 
 - Comments explain why, not what. Keep a comment only for what the code
