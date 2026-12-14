@@ -1,3 +1,12 @@
+wlanpi-shell-config (1.2.0) unstable; urgency=medium
+
+  * tmux: show the first active link BSSID, every active link channel,
+    and scan-dump RSSI when iw reports 0 dBm on an MLO connection (#25)
+  * bash: put ~/.local/bin first on PATH in ~/.bashrc.d/wlanpi-shell
+    even when the directory does not exist at login (#26)
+
+ -- Josh Schmelzle <josh@joshschmelzle.com>  Mon, 14 Dec 2026 09:51:50 -0500
+
 wlanpi-shell-config (1.1.7) trixie; urgency=medium
 
   * vim: fix 28 key mappings that ran their comment text as commands;
